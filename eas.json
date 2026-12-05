@@ -6,12 +6,12 @@
       "distribution": "internal"
     },
     "preview": {
-      "env": { "EXPO_PUBLIC_DOMAIN": "REPLACE_WITH_PRODUCTION_DOMAIN" },
+      "env": { "EXPO_PUBLIC_DOMAIN": "YOUR-DOMAIN-HERE" },
       "distribution": "internal",
       "ios": { "simulator": false }
     },
     "production": {
-      "env": { "EXPO_PUBLIC_DOMAIN": "REPLACE_WITH_PRODUCTION_DOMAIN" },
+      "env": { "EXPO_PUBLIC_DOMAIN": "YOUR-DOMAIN-HERE" },
       "autoIncrement": true,
       "ios": { "buildConfiguration": "Release" },
       "android": { "buildType": "app-bundle" }
@@ -19,11 +19,6 @@
   },
   "submit": {
     "production": {
-      "ios": {
-        "appleId": "REPLACE_WITH_YOUR_APPLE_ID",
-        "ascAppId": "REPLACE_WITH_APP_STORE_CONNECT_APP_ID",
-        "appleTeamId": "REPLACE_WITH_YOUR_TEAM_ID"
-      },
       "android": {
         "serviceAccountKeyPath": "./google-play-key.json",
         "track": "internal"
