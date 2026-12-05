@@ -6,12 +6,12 @@
       "distribution": "internal"
     },
     "preview": {
-      "env": { "EXPO_PUBLIC_DOMAIN": "YOUR-DOMAIN-HERE" },
+      "env": { "EXPO_PUBLIC_DOMAIN": "serenity-native--mattjmarek.replit.app" },
       "distribution": "internal",
       "ios": { "simulator": false }
     },
     "production": {
-      "env": { "EXPO_PUBLIC_DOMAIN": "YOUR-DOMAIN-HERE" },
+      "env": { "EXPO_PUBLIC_DOMAIN": "serenity-native--mattjmarek.replit.app" },
       "autoIncrement": true,
       "ios": { "buildConfiguration": "Release" },
       "android": { "buildType": "app-bundle" }
