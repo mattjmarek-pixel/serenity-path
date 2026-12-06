@@ -3,8 +3,10 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { Platform, StyleSheet, View, Pressable } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { ThemedText } from "@/components/ThemedText";
 import HomeStackNavigator from "@/navigation/HomeStackNavigator";
 import ProfileStackNavigator from "@/navigation/ProfileStackNavigator";
 import ReflectionsStackNavigator from "@/navigation/ReflectionsStackNavigator";
@@ -32,24 +34,33 @@ function SupportTabButton() {
   const { theme } = useTheme();
 
   return (
-    <Pressable
-      onPress={() => navigation.navigate("Support")}
-      style={({ pressed }) => [
-        styles.fabButton,
-        {
-          backgroundColor: theme.primary,
-          opacity: pressed ? 0.8 : 1,
-          transform: [{ scale: pressed ? 0.95 : 1 }],
-        },
-      ]}
-    >
-      <Feather name="life-buoy" size={24} color="#FFFFFF" />
-    </Pressable>
+    <View style={styles.fabSlot}>
+      <Pressable
+        onPress={() => navigation.navigate("Support")}
+        accessibilityRole="button"
+        accessibilityLabel="Support"
+        accessibilityHint="Opens crisis helpline, sponsor contacts, and meeting finder"
+        style={({ pressed }) => [
+          styles.fabButton,
+          {
+            backgroundColor: theme.primary,
+            opacity: pressed ? 0.8 : 1,
+            transform: [{ scale: pressed ? 0.95 : 1 }],
+          },
+        ]}
+      >
+        <Feather name="life-buoy" size={24} color="#FFFFFF" />
+      </Pressable>
+      <ThemedText style={[styles.fabLabel, { color: theme.tabIconDefault }]}>
+        Support
+      </ThemedText>
+    </View>
   );
 }
 
 export default function MainTabNavigator() {
   const { theme, isDark } = useTheme();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tab.Navigator
@@ -65,7 +76,8 @@ export default function MainTabNavigator() {
           }),
           borderTopWidth: 0,
           elevation: 0,
-          height: 64,
+          height: 64 + insets.bottom,
+          paddingBottom: insets.bottom,
         },
         tabBarBackground: () =>
           Platform.OS === "ios" ? (
@@ -131,6 +143,16 @@ export default function MainTabNavigator() {
 }
 
 const styles = StyleSheet.create({
+  fabSlot: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "flex-start",
+  },
+  fabLabel: {
+    fontSize: 10,
+    fontWeight: "500",
+    marginTop: 2,
+  },
   fabButton: {
     width: 56,
     height: 56,
