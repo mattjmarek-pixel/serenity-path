@@ -1,20 +1,34 @@
 {
-  "cli": { "version": ">= 12.0.0", "appVersionSource": "remote" },
+  "cli": {
+    "version": ">= 12.0.0",
+    "appVersionSource": "remote",
+    "promptToConfigurePushNotifications": false
+  },
   "build": {
     "development": {
       "developmentClient": true,
       "distribution": "internal"
     },
     "preview": {
-      "env": { "EXPO_PUBLIC_DOMAIN": "serenity-native--mattjmarek.replit.app" },
+      "env": {
+        "EXPO_PUBLIC_DOMAIN": "serenity-native--mattjmarek.replit.app"
+      },
       "distribution": "internal",
-      "ios": { "simulator": false }
+      "ios": {
+        "simulator": false
+      }
     },
     "production": {
-      "env": { "EXPO_PUBLIC_DOMAIN": "serenity-native--mattjmarek.replit.app" },
+      "env": {
+        "EXPO_PUBLIC_DOMAIN": "serenity-native--mattjmarek.replit.app"
+      },
       "autoIncrement": true,
-      "ios": { "buildConfiguration": "Release" },
-      "android": { "buildType": "app-bundle" }
+      "ios": {
+        "buildConfiguration": "Release"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
     }
   },
   "submit": {
