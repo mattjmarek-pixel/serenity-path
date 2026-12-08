@@ -1,5 +1,5 @@
 import React from "react";
-import { View, StyleSheet, Pressable, ScrollView } from "react-native";
+import { View, StyleSheet, Pressable, ScrollView, Linking } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -14,24 +14,28 @@ const AUDIO_RESOURCES = [
   {
     title: "The Big Book",
     url: "https://www.aa.org/the-big-book",
+    external: false,
     colors: { bg: "#8B6AAE", accent: "#A07CC8" },
     iconSide: "right" as const,
   },
   {
     title: "12 Steps and\n12 Traditions",
     url: "https://www.aa.org/twelve-steps-twelve-traditions",
+    external: false,
     colors: { bg: "#4A9E7C", accent: "#6FB99A" },
     iconSide: "left" as const,
   },
   {
     title: "Joe and Charlie\nBig Book Study",
-    url: "https://www.joeandcharlie.net/",
+    url: "https://podcasts.apple.com/podcast/id687141143",
+    external: true,
     colors: { bg: "#E89A3C", accent: "#8B6AAE" },
     iconSide: "right" as const,
   },
   {
     title: "Living Sober",
     url: "https://www.aa.org/living-sober-book",
+    external: false,
     colors: { bg: "#7D5490", accent: "#FFFFFF" },
     iconSide: "left" as const,
   },
@@ -42,11 +46,16 @@ function AudioCard({
   url,
   colors,
   iconSide,
+  external,
 }: (typeof AUDIO_RESOURCES)[0]) {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const handlePress = () => {
+    if (external) {
+      Linking.openURL(url);
+      return;
+    }
     navigation.navigate("WebViewScreen", {
       url,
       title: title.replace(/\n/g, " "),
