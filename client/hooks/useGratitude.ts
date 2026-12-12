@@ -3,6 +3,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const GRATITUDE_KEY = "@serenity_path_gratitude";
 
+export function getTodayString(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+
 export interface GratitudeEntry {
   id: string;
   date: string;
@@ -33,7 +38,7 @@ export function useGratitude() {
   const saveEntry = useCallback(
     async (items: string[]) => {
       try {
-        const today = new Date().toISOString().split("T")[0];
+        const today = getTodayString();
         const newEntry: GratitudeEntry = {
           id: Date.now().toString(),
           date: today,
@@ -53,7 +58,7 @@ export function useGratitude() {
   );
 
   const getTodayEntry = useCallback(() => {
-    const today = new Date().toISOString().split("T")[0];
+    const today = getTodayString();
     return entries.find((e) => e.date === today) || null;
   }, [entries]);
 

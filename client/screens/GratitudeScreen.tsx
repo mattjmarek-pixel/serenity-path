@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from "react";
-import { View, StyleSheet, TextInput, Alert } from "react-native";
+import { View, StyleSheet, TextInput, Alert, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
@@ -10,7 +10,11 @@ import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollV
 import { ThemedText } from "@/components/ThemedText";
 import { Card } from "@/components/Card";
 import { useTheme } from "@/hooks/useTheme";
-import { useGratitude, GratitudeEntry } from "@/hooks/useGratitude";
+import {
+  useGratitude,
+  GratitudeEntry,
+  getTodayString,
+} from "@/hooks/useGratitude";
 import { Spacing, BorderRadius } from "@/constants/theme";
 
 export default function GratitudeScreen() {
@@ -70,9 +74,7 @@ export default function GratitudeScreen() {
     }
   };
 
-  const pastEntries = entries.filter(
-    (e) => e.date !== new Date().toISOString().split("T")[0],
-  );
+  const pastEntries = entries.filter((e) => e.date !== getTodayString());
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr + "T12:00:00");
@@ -183,18 +185,20 @@ export default function GratitudeScreen() {
         ))}
       </View>
 
-      <View
-        style={[
+      <Pressable
+        onPress={handleSave}
+        disabled={isSaving}
+        accessibilityRole="button"
+        style={({ pressed }) => [
           styles.saveButton,
           {
             backgroundColor: isSaving ? theme.textSecondary : theme.accent,
-            opacity: isSaving ? 0.6 : 1,
+            opacity: isSaving ? 0.6 : pressed ? 0.85 : 1,
           },
         ]}
       >
         <ThemedText
           style={{ color: "#FFFFFF", fontWeight: "600", fontSize: 16 }}
-          onPress={isSaving ? undefined : handleSave}
         >
           {isSaving
             ? "Saving..."
@@ -202,7 +206,7 @@ export default function GratitudeScreen() {
               ? "Update Gratitude"
               : "Save Gratitude"}
         </ThemedText>
-      </View>
+      </Pressable>
 
       {pastEntries.length > 0 ? (
         <View style={styles.pastSection}>
